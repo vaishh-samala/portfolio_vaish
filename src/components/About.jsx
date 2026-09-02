@@ -63,8 +63,8 @@ export default function About() {
       <div className="section">
         <FadeUp>
           <span className="about__eyebrow">ABOUT ME</span>
-          <h2 className="about__heading serif-heading">The person behind the security judgment.</h2>
-          <p className="about__subheading">Short, human context on academic background and real-world experience.</p>
+          <h2 className="about__heading serif-heading">The developer behind the code.</h2>
+          <p className="about__subheading">Short, human context on academic background, technical depth, and real-world development experience.</p>
         </FadeUp>
 
         <div className="about__grid">
@@ -73,10 +73,10 @@ export default function About() {
             <FadeUp delay={0.15}>
               <span className="about__card-tag">BIOGRAPHY</span>
               <h3 className="about__profile-headline serif-heading">
-                Creating Value Through Data and Technology.
+                Building Scalable, User-Centred Software.
               </h3>
               <p className="about__profile-text">
-                a B.Tech Cybersecurity student with a growing interest in Data Analytics. I enjoy working on projects that combine analytical thinking, problem-solving, and technology. From exploring cybersecurity concepts to analyzing data and creating interactive dashboards, I continuously build practical skills through hands-on learning. This portfolio showcases my projects, technical expertise, and professional journey.
+                I am an aspiring Software Developer &amp; Full Stack Web Developer with a strong foundation in computer science and software engineering. I enjoy building modern full-stack web applications, architecting scalable backend services, designing interactive frontend interfaces, and integrating AI-powered capabilities. From designing database schemas with PostgreSQL and MySQL to developing robust REST APIs and modular React components, I focus on clean code, responsiveness, and end-to-end reliability.
               </p>
             </FadeUp>
           </div>

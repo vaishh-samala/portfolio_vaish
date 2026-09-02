@@ -5,23 +5,23 @@ import './Process.css'
 
 const steps = [
   {
-    title: 'Evidence before opinions',
-    desc: 'Research and data validation come first, then security structures, then the actual execution. I build on verifiable facts.',
+    title: 'Architecture before code',
+    desc: 'Schema design, typed API contracts, and component hierarchies come first before writing implementation code.',
     icon: <Search size={22} strokeWidth={1.5} />
   },
   {
-    title: 'Cuts reveal the seniority',
-    desc: 'What I leave out matters as much as what is written. I keep scripts, schemas, and dashboards clean, removing unnecessary clutter.',
+    title: 'Clean & maintainable code',
+    desc: 'Modular, reusable components and typed server handlers that make codebases scalable, maintainable, and easy to extend.',
     icon: <Scissors size={22} strokeWidth={1.5} />
   },
   {
-    title: 'AI should show its evidence',
-    desc: 'If using ML models or classifiers, the features, thresholds, and predictions must be clear and explainable for security audits.',
+    title: 'AI-augmented engineering',
+    desc: 'Integrating AI APIs with structured prompts, typed outputs, and seamless streaming states for intelligent user experiences.',
     icon: <ShieldAlert size={22} strokeWidth={1.5} />
   },
   {
-    title: 'Ship the usable path',
-    desc: 'I target the cleanest, most direct design that lets analysts and administrators react immediately without friction.',
+    title: 'Ship performant web apps',
+    desc: 'Delivering accessible, responsive, and highly optimized web interfaces with snappy interactions and zero friction.',
     icon: <Sparkles size={22} strokeWidth={1.5} />
   },
 ]
@@ -46,12 +46,12 @@ export default function Process() {
     <section className="process" id="process">
       <div className="section">
         <FadeUp>
-          <span className="process__eyebrow">HOW I WORK</span>
+          <span className="process__eyebrow">HOW I BUILD</span>
           <h2 className="process__heading serif-heading">
-            Trust is a workflow, not a coat of paint.
+            Quality code is a deliberate engineering process.
           </h2>
           <p className="process__subheading">
-            A working style shaped by security guidelines, rigorous analysis, and actionable dashboards where confidence is earned inside the tool.
+            A software development workflow focused on modular architecture, robust API design, clean interfaces, and end-to-end reliability.
           </p>
         </FadeUp>
 

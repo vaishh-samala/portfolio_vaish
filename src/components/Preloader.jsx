@@ -38,7 +38,7 @@ export default function Preloader({ onComplete }) {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <span className="preloader__line" />
-              <span className="preloader__tagline">CYBERSECURITY & DATA ANALYTICS</span>
+              <span className="preloader__tagline">SOFTWARE &amp; FULL STACK DEVELOPER</span>
               <span className="preloader__line" />
             </motion.div>
 
@@ -57,7 +57,7 @@ export default function Preloader({ onComplete }) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1.2 }}
             >
-              B.Tech CSE (Cyber Security) student translating complex data into secure, trusted solutions.
+              B.Tech CSE student building responsive full-stack applications, scalable APIs, and intelligent digital experiences.
             </motion.p>
           </div>
         </motion.div>

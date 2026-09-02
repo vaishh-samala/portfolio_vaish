@@ -3,10 +3,10 @@ import { ArrowRight } from 'lucide-react'
 import './Hero.css'
 
 const competencies = [
-  { name: 'Threat Detection', detail: 'ML-based anomaly predictors' },
-  { name: 'Data Visualization', detail: 'Tableau & PowerBI dashboards' },
-  { name: 'SQL & Database Design', detail: 'Complex queries & structures' },
-  { name: 'Python Engineering', detail: 'Steganography & security script' }
+  { name: 'Full-Stack Web Dev', detail: 'React 19, TanStack & Node.js' },
+  { name: 'REST APIs & Backends', detail: 'Express, Python & Auth flows' },
+  { name: 'Database & SQL', detail: 'PostgreSQL, Schemas & RLS' },
+  { name: 'AI & Modern UI', detail: 'AI API integration & Tailwind' }
 ]
 
 const fadeUp = (delay = 0) => ({
@@ -24,16 +24,16 @@ export default function Hero() {
         <motion.div className="hero__left" {...fadeUp(0.1)}>
           <div className="hero__badge">
             <span className="hero__badge-dot" />
-            <span className="hero__badge-text">AVAILABLE FOR CYBERSECURITY & DATA ROLES</span>
+            <span className="hero__badge-text">AVAILABLE FOR FULL STACK &amp; SOFTWARE ROLES</span>
           </div>
 
           <h1 className="hero__heading serif-heading">
-            I'm Vaishnavi Samala, a <span className="italic-script">Cybersecurity student</span>
+            I'm Vaishnavi Samala, a <span className="italic-script">Full Stack Developer</span>
           </h1>
 
           <p className="hero__description">
-            B.Tech CSE (Cyber Security) student graduating March 2026.
-            Exploring the intersection of security and data to build smarter, more reliable solutions. This portfolio showcases my projects, technical skills, and continuous learning journey as I work toward creating meaningful impact through technology.
+            B.Tech CSE student graduating March 2026.
+            Passionate about building responsive full-stack web applications, scalable backend APIs, and AI-powered digital experiences with clean, maintainable code. This portfolio showcases my software projects, technical skills, and engineering journey.
           </p>
 
           <div className="hero__actions">

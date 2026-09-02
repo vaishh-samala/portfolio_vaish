@@ -3,28 +3,30 @@ import { useRef } from 'react'
 import {
   SiPython, SiPostgresql,
   SiReact, SiJavascript, SiHtml5,
-  SiGit, SiGithub, SiJupyter, SiMysql, SiFlask, SiLinux,
+  SiGit, SiGithub, SiMysql, SiFlask, SiLinux,
+  SiTailwindcss, SiNodedotjs, SiExpress, SiPostman,
+  SiSpringboot
 } from 'react-icons/si'
-import { BarChart3, PieChart, Sheet, FileCode2, TerminalSquare } from 'lucide-react'
+import { Sparkles, FileCode2, TerminalSquare } from 'lucide-react'
 import './Tools.css'
 
 const tools = [
-  { name: 'Python',      icon: <SiPython size={22} /> },
-  { name: 'SQL',         icon: <SiPostgresql size={22} /> },
-  { name: 'Tableau',     icon: <BarChart3 size={22} strokeWidth={1.5} /> },
-  { name: 'Power BI',    icon: <PieChart size={22} strokeWidth={1.5} /> },
-  { name: 'Excel',       icon: <Sheet size={22} strokeWidth={1.5} /> },
-  { name: 'React.js',    icon: <SiReact size={22} /> },
-  { name: 'JavaScript',  icon: <SiJavascript size={22} /> },
-  { name: 'HTML & CSS',  icon: <SiHtml5 size={22} /> },
-  { name: 'Git',         icon: <SiGit size={22} /> },
-  { name: 'GitHub',      icon: <SiGithub size={22} /> },
-  { name: 'Jupyter',     icon: <SiJupyter size={22} /> },
-  { name: 'MySQL',       icon: <SiMysql size={22} /> },
-  { name: 'Flask',       icon: <SiFlask size={22} /> },
-  { name: 'Linux',       icon: <SiLinux size={22} /> },
-  { name: 'VS Code',     icon: <FileCode2 size={22} strokeWidth={1.5} /> },
-  { name: 'Terminal',    icon: <TerminalSquare size={22} strokeWidth={1.5} /> },
+  { name: 'React.js',      icon: <SiReact size={22} /> },
+  { name: 'JavaScript',    icon: <SiJavascript size={22} /> },
+  { name: 'Python',        icon: <SiPython size={22} /> },
+  { name: 'Node.js',       icon: <SiNodedotjs size={22} /> },
+  { name: 'MySQL',         icon: <SiMysql size={22} /> },
+  { name: 'PostgreSQL',    icon: <SiPostgresql size={22} /> },
+  { name: 'HTML5 & CSS3',  icon: <SiHtml5 size={22} /> },
+  { name: 'Tailwind CSS',  icon: <SiTailwindcss size={22} /> },
+  { name: 'REST APIs',     icon: <SiPostman size={22} /> },
+  { name: 'Spring Boot',   icon: <SiSpringboot size={22} /> },
+  { name: 'Flask',         icon: <SiFlask size={22} /> },
+  { name: 'Git',           icon: <SiGit size={22} /> },
+  { name: 'GitHub',        icon: <SiGithub size={22} /> },
+  { name: 'Linux',         icon: <SiLinux size={22} /> },
+  { name: 'GenAI / LLMs',  icon: <Sparkles size={22} strokeWidth={1.5} /> },
+  { name: 'VS Code',       icon: <FileCode2 size={22} strokeWidth={1.5} /> },
 ]
 
 function FadeUp({ children, delay = 0 }) {
@@ -48,7 +50,7 @@ export default function Tools() {
       <div className="section">
         <FadeUp>
           <span className="tools__eyebrow">TECH STACK</span>
-          <h2 className="tools__heading serif-heading">The utilities that power the systems.</h2>
+          <h2 className="tools__heading serif-heading">The technologies that power the applications.</h2>
         </FadeUp>
         <FadeUp delay={0.1}>
           <div className="tools__grid">

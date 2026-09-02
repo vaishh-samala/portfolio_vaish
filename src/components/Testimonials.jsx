@@ -4,20 +4,20 @@ import './Testimonials.css'
 
 const testimonials = [
   {
-    quality: 'User-First Thinking',
+    quality: 'Full-Stack Execution',
     qualityB: 'Fast Iteration',
-    quoteA: "Vaishnavi has an incredible ability to distill complex problems into elegant, intuitive designs. Her research-led approach and attention to detail sets her apart - she doesn't just make things look good, she makes them work.",
-    quoteB: "She delivered polished designs ahead of schedule and was proactive with edge cases we hadn't even thought of. A true collaborator.",
-    personA: { name: 'Placeholder Name', role: 'PM at Startup', initials: 'PN' },
-    personB: { name: 'Placeholder Name', role: 'Founder, Agency', initials: 'PN' },
+    quoteA: "Vaishnavi has an incredible ability to build full-stack web applications with clean, intuitive interfaces and robust backend logic. Her structured approach to state management, APIs, and modern frameworks sets her apart.",
+    quoteB: "She delivered full-stack features ahead of schedule and handled complex edge cases and responsive layouts seamlessly. A proactive and dependable developer.",
+    personA: { name: 'Collaborator', role: 'Engineering Lead', initials: 'EL' },
+    personB: { name: 'Peer Developer', role: 'Frontend Engineer', initials: 'FE' },
   },
   {
-    quality: 'Systems Thinking',
-    qualityB: 'Clear Communication',
-    quoteA: "She built a design system from scratch that scaled across 4 products. The documentation was thorough and developers loved working with her handoffs.",
-    quoteB: "Every sync with Vaishnavi was productive. She came prepared, asked sharp questions, and always connected design decisions back to the business goal.",
-    personA: { name: 'Placeholder Name', role: 'Lead Engineer', initials: 'PN' },
-    personB: { name: 'Placeholder Name', role: 'Product Lead', initials: 'PN' },
+    quality: 'Systems Architecture',
+    qualityB: 'Clean Code',
+    quoteA: "She engineered modular React components and backend service layers that scaled across the entire project. Her code is clean, well-structured, and easy to collaborate on.",
+    quoteB: "Every development sprint with Vaishnavi was productive. She writes clean code, asks the right architectural questions, and ships reliable features.",
+    personA: { name: 'Collaborator', role: 'Full-Stack Architect', initials: 'FA' },
+    personB: { name: 'Project Lead', role: 'Technical Lead', initials: 'TL' },
   },
 ]
 

@@ -25,7 +25,7 @@ export default function Contact() {
     name: '',
     email: '',
     company: '',
-    projectType: 'Cybersecurity',
+    projectType: 'Full-Stack Development',
     message: ''
   })
 
@@ -51,10 +51,10 @@ export default function Contact() {
             <FadeUp>
               <span className="contact__eyebrow">CONTACT</span>
               <h2 className="contact__heading serif-heading">
-                Have a challenging security or data problem? That is my favorite kind of problem.
+                Have an exciting software project or full-stack role? Let's connect.
               </h2>
               <p className="contact__subheading">
-                Send the role, the challenge, or the data project. I reply fastest when the context is specific.
+                Open to full-stack, frontend, and backend engineering opportunities. I reply fastest when the context is specific.
               </p>
             </FadeUp>
 
@@ -70,6 +70,14 @@ export default function Contact() {
                   className="contact__badge"
                 >
                   LinkedIn
+                </a>
+                <a 
+                  href="https://github.com/vaishh-samala" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="contact__badge"
+                >
+                  GitHub
                 </a>
               </div>
             </FadeUp>
@@ -126,9 +134,10 @@ export default function Contact() {
                       value={formData.projectType}
                       onChange={handleChange}
                     >
-                      <option value="Cybersecurity">Cybersecurity Project</option>
-                      <option value="Data Analytics">Data Analytics Dashboard</option>
-                      <option value="Python Dev">Python Scripting</option>
+                      <option value="Full-Stack Development">Full-Stack Web App</option>
+                      <option value="Frontend Development">Frontend / React App</option>
+                      <option value="Backend & APIs">Backend &amp; REST APIs</option>
+                      <option value="AI Integration">AI Application Integration</option>
                       <option value="General Inquiry">General Query</option>
                     </select>
                   </div>
@@ -159,7 +168,7 @@ export default function Contact() {
         {/* Footer */}
         <div className="contact__footer">
           <p className="contact__copyright">
-            &copy; 2026 Vaishnavi Samala &bull; Cybersecurity & Data Analyst
+            &copy; 2026 Vaishnavi Samala &bull; Software Developer | Full Stack Web Developer
           </p>
         </div>
       </div>
