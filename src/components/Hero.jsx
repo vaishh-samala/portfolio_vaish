@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import './Hero.css'
 
 const competencies = [
@@ -37,24 +38,20 @@ export default function Hero() {
           </p>
 
           <div className="hero__actions">
-            <a 
-              href="#work" 
-              onClick={(e) => {
-                e.preventDefault()
-                document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-              }}
+            <Link 
+              to="/work" 
               className="hero__btn hero__btn--primary"
             >
               <span>See my work</span>
               <ArrowRight size={15} />
-            </a>
+            </Link>
           </div>
         </motion.div>
 
         {/* Right Column Image Frame */}
         <motion.div className="hero__right" {...fadeUp(0.25)}>
           <div className="hero__image-container">
-            <img src="/vaishu.png" className="hero__photo" alt="Vaishnavi Samala" />
+            <img src="/portfolio_image.jpeg" className="hero__photo" alt="Vaishnavi Samala" />
           </div>
         </motion.div>
       </div>

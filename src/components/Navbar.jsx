@@ -1,37 +1,17 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Download, ArrowUpRight, Menu, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
-
-      const scrollPosition = window.scrollY + 250
-      const sections = ['work', 'about', 'contact']
-      let current = ''
-
-      for (const section of sections) {
-        const el = document.getElementById(section)
-        if (el) {
-          const top = el.offsetTop
-          const height = el.offsetHeight
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            current = section
-          }
-        }
-      }
-
-      const idMapReverse = {
-        work: 'Work',
-        about: 'About',
-        contact: 'Contact'
-      }
-      setActiveSection(idMapReverse[current] || '')
     }
 
     window.addEventListener('scroll', onScroll)
@@ -39,17 +19,21 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const links = ['Work', 'About', 'Contact']
+  const navItems = [
+    { name: 'Work', path: '/work' },
+    { name: 'Experience', path: '/experience' },
+    { name: 'About', path: '/about' },
+    { name: 'Contact', path: '/contact' }
+  ]
 
-  const idMap = {
-    Work: 'work',
-    About: 'about',
-    Contact: 'contact'
+  const handleNavClick = (path) => {
+    navigate(path)
+    setMenuOpen(false)
   }
 
-  const scrollTo = (id) => {
-    const target = idMap[id]
-    document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' })
+  const handleLogoClick = () => {
+    navigate('/')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
     setMenuOpen(false)
   }
 
@@ -60,7 +44,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <div className="navbar__logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+      <div className="navbar__logo" onClick={handleLogoClick}>
         <span className="navbar__logo-name">
           Vaishnavi <span className="navbar__logo-script">Samala</span>
         </span>
@@ -68,15 +52,18 @@ export default function Navbar() {
 
       {/* Desktop nav links */}
       <nav className="navbar__links">
-        {links.map((l) => (
-          <button
-            key={l}
-            onClick={() => scrollTo(l)}
-            className={`navbar__link ${activeSection === l ? 'navbar__link--active' : ''}`}
-          >
-            {l}
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isActive = location.pathname === item.path
+          return (
+            <button
+              key={item.name}
+              onClick={() => handleNavClick(item.path)}
+              className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
+            >
+              {item.name}
+            </button>
+          )
+        })}
       </nav>
 
       {/* Right actions (Resume, LinkedIn) */}
@@ -119,15 +106,18 @@ export default function Navbar() {
             transition={{ duration: 0.25, ease: 'easeOut' }}
           >
             <div className="navbar__dropdown-links">
-              {links.map((l) => (
-                <button
-                  key={l}
-                  onClick={() => scrollTo(l)}
-                  className={`navbar__dropdown-link ${activeSection === l ? 'navbar__dropdown-link--active' : ''}`}
-                >
-                  {l}
-                </button>
-              ))}
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path
+                return (
+                  <button
+                    key={item.name}
+                    onClick={() => handleNavClick(item.path)}
+                    className={`navbar__dropdown-link ${isActive ? 'navbar__dropdown-link--active' : ''}`}
+                  >
+                    {item.name}
+                  </button>
+                )
+              })}
             </div>
 
             <div className="navbar__dropdown-actions">
@@ -151,5 +141,6 @@ export default function Navbar() {
     </motion.nav>
   )
 }
+
 
 
