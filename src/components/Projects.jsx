@@ -14,7 +14,8 @@ const projects = [
       { value: 'AI Search', label: 'personalized recommendation engine' },
       { value: 'PostgreSQL', label: 'authenticated RLS data layer' }
     ],
-    type: 'lunevia-app'
+    image: '/lunevia.png',
+    bgColor: '#fefaf5'
   },
   {
     title: 'Assessment Platform',
@@ -38,7 +39,8 @@ const projects = [
       { value: 'Real-time', label: 'telemetry alert dispatch' },
       { value: 'REST API', label: 'full-stack inference service' }
     ],
-    type: 'security'
+    image: '/ai-cloud.png',
+    bgColor: '#ffffff'
   },
   {
     title: 'Serenity Springs — Mental Wellness Platform',
@@ -50,7 +52,8 @@ const projects = [
       { value: 'WebRTC / Auth', label: 'secure video & session flows' },
       { value: 'MySQL', label: 'database integration layer' }
     ],
-    type: 'serenity'
+    image: '/serenity.png',
+    bgColor: '#000000'
   },
   {
     title: 'Skyline Weather — Real-Time Weather Application',
@@ -62,7 +65,8 @@ const projects = [
       { value: 'Dynamic UI', label: 'adaptive sky theme transitions' },
       { value: 'Vanilla JS', label: 'lightweight zero-dep runtime' }
     ],
-    type: 'skyline-weather'
+    image: '/weather.png',
+    bgColor: '#ffffff'
   },
   {
     title: 'Pinboard Todo — Sticky-Note Task Manager',
@@ -74,39 +78,29 @@ const projects = [
       { value: 'Dynamic DOM', label: 'custom note rotation & themes' },
       { value: 'Zero-dep', label: 'modular ES6+ JavaScript' }
     ],
-    type: 'pinboard-todo'
+    image: '/to-do.png',
+    bgColor: '#ffffff'
   }
 ]
 
-function ProjectVisual({ type }) {
-  if (type === 'lunevia-app') {
+function ProjectVisual({ project }) {
+  if (project.image) {
     return (
-      <div className="project-visual project-visual--terminal">
-        <div className="project-visual__browser-bar">
-          <span /><span /><span />
-        </div>
-        <div className="project-visual__terminal-body">
-          <div className="project-visual__terminal-line project-visual__terminal-line--green">
-            <span style={{ color: '#38bdf8' }}>export const</span> useJewelleryAI = createServerFn()
-          </div>
-          <div className="project-visual__terminal-line">
-            &gt; TanStack Router: /discovery/recommendations
-          </div>
-          <div className="project-visual__terminal-line" style={{ color: '#a78bfa' }}>
-            &gt; Auth: Google OAuth (Session Active)
-          </div>
-          <div className="project-visual__terminal-line project-visual__terminal-line--alert">
-            &gt; AI Engine: Style matching &amp; visual vector search
-          </div>
-          <div className="project-visual__terminal-line" style={{ color: '#94a3b8' }}>
-            &gt; DB: PostgreSQL RLS query (0.04s) [OK]
-          </div>
-        </div>
+      <div 
+        className="project-visual project-visual--image-wrap"
+        style={project.bgColor ? { backgroundColor: project.bgColor } : {}}
+      >
+        <img 
+          src={project.image} 
+          alt={project.title} 
+          className="project-visual__image" 
+          loading="lazy"
+        />
       </div>
     )
   }
 
-  if (type === 'assessment-platform') {
+  if (project.type === 'assessment-platform') {
     return (
       <div className="project-visual project-visual--terminal">
         <div className="project-visual__browser-bar">
@@ -133,101 +127,7 @@ function ProjectVisual({ type }) {
     )
   }
 
-  if (type === 'security') {
-    return (
-      <div className="project-visual project-visual--terminal">
-        <div className="project-visual__browser-bar">
-          <span /><span /><span />
-        </div>
-        <div className="project-visual__terminal-body">
-          <div className="project-visual__terminal-line project-visual__terminal-line--green">&gt; threat_monitor --run</div>
-          <div className="project-visual__terminal-line">&gt; analyzing cloud logs...</div>
-          <div className="project-visual__terminal-line project-visual__terminal-line--warning">&gt; anomaly_score: 0.87 [HIGH RISK]</div>
-          <div className="project-visual__terminal-line">&gt; features: unusual_time, root_access</div>
-          <div className="project-visual__terminal-line project-visual__terminal-line--alert">&gt; active threat block triggered.</div>
-        </div>
-      </div>
-    )
-  }
-
-  if (type === 'serenity') {
-    return (
-      <div className="project-visual project-visual--terminal">
-        <div className="project-visual__browser-bar">
-          <span /><span /><span />
-        </div>
-        <div className="project-visual__terminal-body">
-          <div className="project-visual__terminal-line project-visual__terminal-line--green">
-            <span style={{ color: '#38bdf8' }}>useQuery</span>(['therapy-sessions', userId])
-          </div>
-          <div className="project-visual__terminal-line">
-            &gt; TanStack Query: Caching active wellness slots
-          </div>
-          <div className="project-visual__terminal-line" style={{ color: '#a78bfa' }}>
-            &gt; AI Wellness Suggestion: Personalized routine matched
-          </div>
-          <div className="project-visual__terminal-line project-visual__terminal-line--alert">
-            &gt; UI: shadcn/ui modal &amp; toast notifications
-          </div>
-          <div className="project-visual__terminal-line" style={{ color: '#94a3b8' }}>
-            &gt; Responsive viewport: Mobile &amp; Desktop synced
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (type === 'skyline-weather') {
-    return (
-      <div className="project-visual project-visual--terminal">
-        <div className="project-visual__browser-bar">
-          <span /><span /><span />
-        </div>
-        <div className="project-visual__terminal-body">
-          <div className="project-visual__terminal-line project-visual__terminal-line--green">
-            <span style={{ color: '#38bdf8' }}>GET</span> https://api.open-meteo.com/v1/forecast
-          </div>
-          <div className="project-visual__terminal-line">
-            &gt; Geocoding: Latitude &amp; Longitude coordinates resolved
-          </div>
-          <div className="project-visual__terminal-line" style={{ color: '#a78bfa' }}>
-            &gt; Condition: WMO Code 0 (Clear Sky) &bull; 24&deg;C
-          </div>
-          <div className="project-visual__terminal-line project-visual__terminal-line--alert">
-            &gt; CSS Ambient Theme: .clear-day applied dynamically
-          </div>
-          <div className="project-visual__terminal-line" style={{ color: '#94a3b8' }}>
-            &gt; Live telemetry: Wind 14 km/h &bull; Humidity 48%
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="project-visual project-visual--terminal">
-      <div className="project-visual__browser-bar">
-        <span /><span /><span />
-      </div>
-      <div className="project-visual__terminal-body">
-        <div className="project-visual__terminal-line project-visual__terminal-line--green">
-          <span style={{ color: '#38bdf8' }}>const</span> tasks = JSON.parse(localStorage.getItem('tasks'))
-        </div>
-        <div className="project-visual__terminal-line">
-          &gt; DOM Event: Note pinned to canvas [color: #fef08a]
-        </div>
-        <div className="project-visual__terminal-line" style={{ color: '#a78bfa' }}>
-          &gt; Physics: Random natural rotation angle applied (-3deg)
-        </div>
-        <div className="project-visual__terminal-line project-visual__terminal-line--alert">
-          &gt; State: Task saved to LocalStorage instantly
-        </div>
-        <div className="project-visual__terminal-line" style={{ color: '#94a3b8' }}>
-          &gt; Lightweight runtime: Zero external dependencies
-        </div>
-      </div>
-    </div>
-  )
+  return null
 }
 
 function FadeUp({ children, delay = 0 }) {
@@ -263,7 +163,7 @@ export default function Projects() {
           {projects.map((project, i) => (
             <div key={project.title} className={`projects__item ${i % 2 !== 0 ? 'projects__item--reverse' : ''}`}>
               <FadeUp delay={0.15}>
-                <ProjectVisual type={project.type} />
+                <ProjectVisual project={project} />
               </FadeUp>
 
               <FadeUp delay={0.25}>

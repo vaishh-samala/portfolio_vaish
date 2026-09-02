@@ -64,6 +64,26 @@
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
+.project-visual--image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.project-visual__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.projects__item:hover .project-visual__image {
+  transform: scale(1.02);
+}
+
 .project-visual--terminal {
   background: #0d0e15;
 }
