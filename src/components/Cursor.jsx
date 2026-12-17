@@ -9,7 +9,6 @@ function modeFor(target) {
   if (!(target instanceof Element)) return 'default'
   // Typing fields keep the normal text caret, which is easier to aim.
   if (target.closest('input, textarea, select')) return 'hidden'
-  if (target.closest('[data-cursor="view"]')) return 'view'
   if (target.closest('.dock__item')) return 'link cursor--on-dark cursor--ring-only'
   if (target.closest('.btn')) return 'link cursor--on-dark'
   if (target.closest('a, button, label, [role="button"]')) return 'link'
@@ -83,7 +82,7 @@ export default function Cursor() {
         className="cursor__layer"
         style={{ x: reduceMotion ? x : ringX, y: reduceMotion ? y : ringY }}
       >
-        <div className="cursor__ring"><span>View</span></div>
+        <div className="cursor__ring" />
       </motion.div>
       <motion.div className="cursor__layer" style={{ x, y }}>
         <svg className="cursor__star" viewBox="-12 -12 24 24">

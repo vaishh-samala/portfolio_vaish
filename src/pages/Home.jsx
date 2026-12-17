@@ -6,7 +6,7 @@ import Projects from '../components/Projects'
 import ContactCTA from '../components/ContactCTA'
 import Footer from '../components/Footer'
 import { Reveal, RevealText } from '../components/Reveal'
-import { dataProjects } from '../data/projects'
+import { recentProjects } from '../data/projects'
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <section className="section">
         <RevealText text="Recent work" className="section-title" />
-        <Projects items={dataProjects} />
+        <Projects items={recentProjects} />
         <Reveal className="projects__more">
           <Link to="/work" className="btn">
             All projects <ArrowRight size={16} />

@@ -43,19 +43,9 @@
   height: 84px;
   margin: -42px 0 0 -42px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
   border: 2px solid rgba(var(--accent-rgb), 0.55);
   transform: scale(0.45);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.cursor__ring span {
-  font-size: 14px;
-  font-weight: 500;
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.2s ease;
 }
 
 .cursor--link .cursor__star { transform: rotate(45deg) scale(0.8); }
@@ -67,16 +57,6 @@
 .cursor--on-dark .cursor__star { fill: #fff; stroke: none; }
 .cursor--on-dark .cursor__ring { border-color: rgba(255, 255, 255, 0.7); background: none; }
 
-.cursor--ring-only .cursor__star,
-.cursor--view .cursor__star { transform: scale(0); }
-.cursor--view .cursor__ring {
-  transform: scale(1);
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-}
-.cursor--view .cursor__ring span { opacity: 1; }
-
 .cursor--pressed .cursor__star { transform: rotate(90deg) scale(0.7); }
+.cursor--ring-only .cursor__star { transform: scale(0); }
 .cursor--pressed .cursor__ring { transform: scale(0.36); }
-.cursor--view.cursor--pressed .cursor__star { transform: scale(0); }
-.cursor--view.cursor--pressed .cursor__ring { transform: scale(0.9); }

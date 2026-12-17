@@ -1,36 +1,113 @@
 // `repoPublic: false` hides the GitHub link. Both of those URLs return a 404
 // to visitors; make the repository public, then remove the flag.
 
-/** Projects listed on the resume. */
-export const dataProjects = [
+/** Shown on the home page and first on the Work page. */
+export const recentProjects = [
   {
     title: 'Cloud Security Threat Predictor',
     year: '2025',
-    desc: 'Finds unusual user behaviour with machine learning, rates each threat low, medium or high, and explains why it was flagged.',
-    stack: ['Python', 'Flask', 'React', 'MySQL', 'Machine Learning'],
+    desc: 'Finds unusual user behaviour with machine learning and shows it to security teams.',
+    points: [
+      'Combines Random Forest, XGBoost and Isolation Forest models',
+      'Rates each user low, medium or high risk and explains why',
+      'Separate dashboards for users, analysts and admins',
+    ],
+    stack: ['Python', 'Flask', 'React', 'MySQL'],
     github: 'https://github.com/vaishh-samala/AI-driven-Cloud-Security-Threat-Predictor',
-    image: '/ai-cloud.png',
-    bgColor: '#ffffff',
+    screenshot: '/projects/threat-predictor.webp',
   },
   {
     title: 'RetailLens AI',
     year: '2026',
-    desc: 'A sales dashboard for online stores. Upload a CSV to see revenue, orders and top products, with a written summary.',
+    desc: 'A sales dashboard for online stores. Upload a CSV and it does the analysis.',
+    points: [
+      'Tracks revenue, orders, units sold and average order value',
+      'Ranks products and categories by revenue',
+      'Writes a summary with suggested actions and risks',
+    ],
     stack: ['React', 'TypeScript', 'Firebase', 'Recharts'],
     github: 'https://github.com/vaishh-samala/RetailLens-AI',
-    visual: 'chart',
+    screenshot: '/projects/retaillens.webp',
   },
   {
     title: 'Sales Data Pipeline',
     year: '2026',
-    desc: 'Checks raw sales data, rejects bad or duplicate rows, and loads the rest into a database for SQL reports. Covered by automated tests.',
+    desc: 'Takes raw sales data from a CSV file, cleans it and loads it into a database.',
+    points: [
+      'Rejects bad rows and records the reason for each',
+      'Skips duplicates, so it is safe to run again',
+      'SQL reports for revenue, products and daily sales',
+    ],
     stack: ['Python', 'SQL', 'SQLite', 'unittest'],
     github: 'https://github.com/vaishh-samala/sales-data-pipeline',
-    visual: 'pipeline',
+    screenshot: '/projects/sales-pipeline.webp',
+  },
+]
+
+export const dataProjects = [
+  ...recentProjects,
+  {
+    title: 'DataFlow',
+    year: '2026',
+    desc: 'An online store data pipeline built for a 72-hour challenge. It checks every record, sets bad ones aside and shows the results in a dashboard. Backed by 102 automated tests.',
+    stack: ['Python', 'DuckDB', 'pandas', 'Streamlit'],
+    github: 'https://github.com/vaishh-samala/YottaFlex-72hrs-challenge',
+    screenshot: '/projects/dataflow.webp',
+  },
+  {
+    title: 'Customer Churn Analysis',
+    year: '2026',
+    desc: 'Why telecom customers leave, using 7,043 records from a public dataset. Month-to-month customers left at about 43%, against 3% on two-year contracts.',
+    stack: ['Python', 'pandas', 'Tableau Public'],
+    github: 'https://github.com/vaishh-samala/customer-churn-analysis',
+    live: 'https://public.tableau.com/app/profile/vaishnavi.samala/viz/CustomerChurnandRetentionAnalysis_17823721879460/ChurnDashboard',
+    liveLabel: 'View dashboard',
+    screenshot: '/projects/customer-churn.webp',
+  },
+  {
+    title: 'Sales Performance Analysis',
+    year: '2026',
+    desc: 'Five business questions answered in SQL on the Northwind sample database: top customers, monthly growth, best products, customers at risk and late deliveries.',
+    stack: ['PostgreSQL', 'CTEs', 'Window functions'],
+    github: 'https://github.com/vaishh-samala/sales-performance-analysis',
+    screenshot: '/projects/sales-sql.webp',
+  },
+  {
+    title: 'Sandbox Bootstrapper',
+    year: '2026',
+    desc: 'A hackathon agent that reads a code project, plans how to set it up, and waits for a person to approve before a simulated run.',
+    stack: ['Python', 'FastAPI', 'LangGraph', 'React'],
+    github: 'https://github.com/vaishh-samala/dsbs-agent-ai',
+    live: 'https://dsbs-agent-ai.vercel.app',
+    screenshot: '/projects/sandbox.webp',
+  },
+  {
+    title: 'Clinic Assistant',
+    year: '2026',
+    desc: 'A clinic system with a rule-based chat assistant that collects symptoms, flags emergencies and helps book appointments without double-booking.',
+    stack: ['React', 'TypeScript', 'Express', 'PostgreSQL'],
+    github: 'https://github.com/vaishh-samala/clinic-project',
+    screenshot: '/projects/clinic.webp',
   },
 ]
 
 export const webProjects = [
+  {
+    title: 'Event Management Platform',
+    year: '2026',
+    desc: 'Browse, create and register for events, with ticket limits, schedules and an organiser dashboard.',
+    stack: ['React', 'Express', 'PostgreSQL'],
+    github: 'https://github.com/vaishh-samala/event-management-platform',
+    screenshot: '/projects/events.webp',
+  },
+  {
+    title: 'Job Application Tracker',
+    year: '2026',
+    desc: 'Keeps job applications in one place, with search, status filters, interview dates and progress stats.',
+    stack: ['React', 'Express', 'PostgreSQL'],
+    github: 'https://github.com/vaishh-samala/job-application-tracker',
+    screenshot: '/projects/job-tracker.webp',
+  },
   {
     title: 'Lunévia',
     year: '2026',
@@ -47,6 +124,7 @@ export const webProjects = [
     desc: 'A mental wellness platform for video calls, therapy sessions and group therapy. Built in a team of three and tested with 10 to 15 users.',
     stack: ['React', 'Node.js', 'MySQL'],
     github: 'https://github.com/vaishh-samala/serenity-frontend',
+    live: 'https://serenity-springs.vercel.app',
     image: '/serenity.png',
     bgColor: '#000000',
   },
@@ -65,6 +143,7 @@ export const webProjects = [
     desc: 'Search any city for live weather and a short forecast. The background changes to match the sky.',
     stack: ['JavaScript', 'CSS', 'Open-Meteo API'],
     github: 'https://github.com/vaishh-samala/skyline-weather',
+    live: 'https://skyline-weather-gamma.vercel.app',
     image: '/weather.png',
     bgColor: '#ffffff',
   },
@@ -74,6 +153,7 @@ export const webProjects = [
     desc: 'A to-do list styled as a corkboard of sticky notes. Tasks stay saved in the browser.',
     stack: ['JavaScript', 'CSS', 'localStorage'],
     github: 'https://github.com/vaishh-samala/pinboard-todo',
+    live: 'https://pinboard-todo.vercel.app',
     image: '/to-do.png',
     bgColor: '#ffffff',
   },

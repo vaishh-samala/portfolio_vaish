@@ -17,12 +17,12 @@ export default function Portrait({ src, alt, className = '' }) {
       <svg className="portrait__outline" aria-hidden="true">
         <motion.rect
           className="portrait__outline-line"
-          width="100%" height="100%" rx="56"
+          width="100%" height="100%" rx="50%" ry="50%"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.8, ease, delay: 0.3 }}
         />
-        <rect className="portrait__outline-glint" width="100%" height="100%" rx="56" pathLength="1" />
+        <rect className="portrait__outline-glint" width="100%" height="100%" rx="50%" ry="50%" pathLength="1" />
       </svg>
       <img src={src} className="portrait__photo" alt={alt} />
       <div aria-hidden="true">

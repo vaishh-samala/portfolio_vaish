@@ -20,6 +20,11 @@
   border-radius: inherit;
 }
 
+.project__visual .project__screenshot {
+  object-fit: cover;
+  object-position: top left;
+}
+
 /* An outline opens up around the picture on hover; the picture itself stays still. */
 .project__visual::after {
   content: '';
@@ -61,7 +66,23 @@
   margin-bottom: 10px;
 }
 
-.project .text-link {
+.project__points {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.project__points li::marker {
+  color: var(--accent);
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
   margin-top: 18px;
 }
 
