@@ -31,7 +31,7 @@ export default function AboutPage() {
               </Reveal>
             </div>
           </div>
-          <Portrait src="/about_image.jpeg" alt="Vaishnavi Samala in a dark blazer" className="about__portrait" />
+          <Portrait src="/portrait.jpeg" alt="Vaishnavi Samala in a dark blazer" className="about__portrait" />
         </div>
       </section>
       <Footer />

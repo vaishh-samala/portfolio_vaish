@@ -39,7 +39,7 @@ export default function Hero() {
         </Reveal>
       </div>
 
-      <Portrait src="/about_image.jpeg" alt="Vaishnavi Samala in a dark blazer" className="hero__portrait" />
+      <Portrait src="/portrait.jpeg" alt="Vaishnavi Samala in a dark blazer" className="hero__portrait" />
     </section>
   )
 }
