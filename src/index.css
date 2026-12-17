@@ -5,52 +5,33 @@
 }
 
 :root {
-  /* Default: Light Warm Cream Theme */
   --bg: #f8f3f0;
   --bg-card: #ffffff;
-  --bg-card-2: #faf6f3;
-  --bg-pill: #eae1db;
   --text-primary: #121212;
-  --text-secondary: #5f5f5f;
-  --text-muted: #8e8580;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-card: rgba(0, 0, 0, 0.06);
-  --accent: #e25b7c; /* Rose Pink */
+  --text-secondary: #57514e;
+  --text-muted: #776d68;
+  --border: rgba(0, 0, 0, 0.1);
+  --accent: #e25b7c;
   --accent-rgb: 226, 91, 124;
+  --accent-text: #b93a5b; /* darker rose, readable at small sizes */
+  --gutter: clamp(24px, 9.7vw, 140px);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-script: 'Satisfy', cursive;
-  --font: var(--font-sans);
-}
-
-.dark-mode {
-  /* Dark Theme */
-  --bg: #0b0b0b;
-  --bg-card: #141414;
-  --bg-card-2: #1c1c1c;
-  --bg-pill: #222222;
-  --text-primary: #ffffff;
-  --text-secondary: #a3a3a3;
-  --text-muted: #666666;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.06);
-  --accent: #ff8fa9; /* Lighter Rose Pink for dark contrast */
-  --accent-rgb: 255, 143, 169;
 }
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
 }
 
 body {
   background-color: var(--bg);
   color: var(--text-primary);
-  font-family: var(--font);
+  font-family: var(--font-sans);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 
 a {
@@ -59,7 +40,7 @@ a {
 }
 
 button {
-  font-family: var(--font);
+  font: inherit;
   cursor: pointer;
   border: none;
   background: none;
@@ -71,50 +52,144 @@ img {
   max-width: 100%;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+/* Layout */
 .section {
-  padding: 48px 140px;
   max-width: 1440px;
   margin: 0 auto;
+  padding: clamp(44px, 5.2vw, 76px) var(--gutter);
 }
 
 .page-wrapper {
-  padding-top: 80px;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Common Text Accents */
-.italic-script {
-  font-family: var(--font-script);
-  font-style: italic;
-  color: var(--accent);
-  font-weight: 400;
-  text-transform: none !important;
+.page-wrapper > .section {
+  width: 100%;
+  flex: 1;
 }
 
+.rule {
+  height: 1px;
+  background: var(--border);
+  transform-origin: left;
+}
+
+/* Type */
 .serif-heading {
   font-family: var(--font-serif);
   font-weight: 400;
+  line-height: 1.1;
 }
 
-/* Custom transitions for elements */
-div, section, button, a {
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+.page-title {
+  font-size: clamp(40px, 5vw, 64px);
+  margin-bottom: clamp(36px, 5vw, 64px);
 }
 
-@media (max-width: 1024px) {
-  .section {
-    padding: 40px 60px;
-  }
+.section-title {
+  font-size: clamp(34px, 4vw, 48px);
+  margin-bottom: clamp(28px, 3.5vw, 48px);
 }
 
-@media (max-width: 768px) {
-  .section {
-    padding: 36px 40px;
-  }
+.work__group {
+  margin-top: clamp(72px, 8vw, 112px);
 }
 
-@media (max-width: 640px) {
-  .section {
-    padding: 32px 24px;
+/* Clips each word of a heading while it rises; the padding leaves room for descenders. */
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.reveal-word > span {
+  display: inline-block;
+}
+
+/* Buttons: a rose fill rises from the bottom on hover */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-text);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: none;
+}
+
+.btn svg {
+  transition: transform 0.3s ease;
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* Text links: the underline redraws itself on hover */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  font-size: 15px;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: color 0.25s ease;
+}
+
+.text-link:hover {
+  color: var(--accent-text);
+  animation: redraw-line 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes redraw-line {
+  from { background-size: 0 1px; }
+  to { background-size: 100% 1px; }
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 101;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

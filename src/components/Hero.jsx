@@ -1,81 +1,45 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Portrait from './Portrait'
+import { Reveal, RevealText } from './Reveal'
 import './Hero.css'
-
-const competencies = [
-  { name: 'Full-Stack Web Dev', detail: 'React 19, TanStack & Node.js' },
-  { name: 'REST APIs & Backends', detail: 'Express, Python & Auth flows' },
-  { name: 'Database & SQL', detail: 'PostgreSQL, Schemas & RLS' },
-  { name: 'AI & Modern UI', detail: 'AI API integration & Tailwind' }
-]
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay },
-})
 
 export default function Hero() {
   return (
-    <section className="hero" id="hero">
-      <div className="hero__top-grid">
-        {/* Left Column Content */}
-        <motion.div className="hero__left" {...fadeUp(0.1)}>
-          <div className="hero__badge">
-            <span className="hero__badge-dot" />
-            <span className="hero__badge-text">AVAILABLE FOR FULL STACK &amp; SOFTWARE ROLES</span>
-          </div>
+    <section className="hero">
+      <div className="hero__content">
+        <h1 className="hero__heading">
+          <RevealText as="span" text="I'm Vaishnavi Samala, a" delay={0.2} />
+          <motion.span
+            className="hero__role"
+            initial={{ clipPath: 'inset(-20% 100% -20% 0%)' }}
+            animate={{ clipPath: 'inset(-20% -5% -20% 0%)' }}
+            transition={{ duration: 1.1, ease: 'easeInOut', delay: 0.7 }}
+          >
+            Data Analyst
+          </motion.span>
+        </h1>
 
-          <h1 className="hero__heading serif-heading">
-            I'm Vaishnavi Samala, a <span className="italic-script">Full Stack Developer</span>
-          </h1>
-
+        <Reveal delay={0.5}>
           <p className="hero__description">
-            B.Tech CSE student graduating March 2026.
-            Passionate about building responsive full-stack web applications, scalable backend APIs, and AI-powered digital experiences with clean, maintainable code. This portfolio showcases my software projects, technical skills, and engineering journey.
+            I use Python, SQL and machine learning to clean data, find patterns and build
+            dashboards. I graduated in computer science in 2026, and I'm now learning to build
+            with generative AI and AI agents.
           </p>
+        </Reveal>
 
-          <div className="hero__actions">
-            <Link 
-              to="/work" 
-              className="hero__btn hero__btn--primary"
-            >
-              <span>See my work</span>
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Right Column Image Frame */}
-        <motion.div className="hero__right" {...fadeUp(0.25)}>
-          <div className="hero__image-container">
-            <img src="/portfolio_image.jpeg" className="hero__photo" alt="Vaishnavi Samala" />
-          </div>
-        </motion.div>
+        <Reveal delay={0.65} className="hero__actions">
+          <Link to="/work" className="btn">
+            See my work <ArrowRight size={16} />
+          </Link>
+          <a href="https://github.com/vaishh-samala" target="_blank" rel="noopener noreferrer" className="text-link">
+            GitHub
+          </a>
+        </Reveal>
       </div>
 
-      {/* Core Competencies bar */}
-      <div className="hero__competencies-fold">
-        <motion.p className="hero__comp-heading" {...fadeUp(0.1)}>
-          CORE SKILL FIELDS & PRACTICE
-        </motion.p>
-        <div className="hero__competencies-grid">
-          {competencies.map((comp, i) => (
-            <motion.div 
-              key={comp.name} 
-              className="hero__comp-card"
-              {...fadeUp(0.15 + i * 0.05)}
-            >
-              <h3 className="hero__comp-name serif-heading">{comp.name}</h3>
-              <p className="hero__comp-detail">{comp.detail}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+      <Portrait src="/about_image.jpeg" alt="Vaishnavi Samala in a dark blazer" className="hero__portrait" />
     </section>
   )
 }
-
-

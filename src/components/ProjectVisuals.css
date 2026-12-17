@@ -1,0 +1,118 @@
+.drawn {
+  height: 100%;
+}
+
+/* Quiz preview */
+.quiz {
+  height: 100%;
+  padding: 9% 14%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.quiz__timer {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb), 0.16);
+  overflow: hidden;
+}
+
+.quiz__timer span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.quiz__question {
+  width: 78%;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--text-primary);
+}
+
+.quiz__answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 15%;
+  padding: 0 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+.quiz__answer i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+}
+
+.quiz__answer span {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.quiz__answer--picked {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+.quiz__answer--picked i {
+  border: 4px solid var(--accent);
+}
+
+/* Bar chart */
+.chart {
+  height: 100%;
+  padding: 14% 14% 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4.5%;
+  border-radius: inherit;
+}
+
+.chart span {
+  flex: 1;
+  margin-bottom: 14%;
+  border-radius: 6px 6px 0 0;
+  background: rgba(var(--accent-rgb), 0.28);
+  transform-origin: bottom;
+}
+
+.chart span:last-child {
+  background: var(--accent);
+}
+
+/* Raw rows, check, database */
+.pipeline {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipeline__row { fill: rgba(0, 0, 0, 0.16); }
+.pipeline__bad { fill: rgba(var(--accent-rgb), 0.45); }
+.pipeline__track { stroke: var(--border); }
+.pipeline__flow {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 0.1 15;
+  animation: pipeline-flow 1.2s linear infinite;
+}
+.pipeline__check { fill: var(--accent); }
+.pipeline__tick { stroke: #fff; stroke-width: 3; }
+.pipeline__db { stroke: var(--text-primary); fill: var(--bg-card); }
+.pipeline__db--line { fill: none; }
+
+@keyframes pipeline-flow {
+  to { stroke-dashoffset: -15.1; }
+}

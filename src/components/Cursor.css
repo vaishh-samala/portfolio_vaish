@@ -1,0 +1,82 @@
+.has-custom-cursor,
+.has-custom-cursor *:not(input, textarea, select) {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor--active {
+  opacity: 1;
+}
+
+.cursor__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.cursor__star {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  fill: var(--accent);
+  stroke: var(--bg); /* keeps it visible on dark and pink buttons */
+  stroke-width: 1.5;
+  paint-order: stroke;
+  overflow: visible;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor__ring {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(var(--accent-rgb), 0.55);
+  transform: scale(0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.cursor__ring span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor--link .cursor__star { transform: rotate(45deg) scale(0.8); }
+.cursor--link .cursor__ring {
+  transform: scale(0.66);
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+.cursor--on-dark .cursor__star { fill: #fff; stroke: none; }
+.cursor--on-dark .cursor__ring { border-color: rgba(255, 255, 255, 0.7); background: none; }
+
+.cursor--ring-only .cursor__star,
+.cursor--view .cursor__star { transform: scale(0); }
+.cursor--view .cursor__ring {
+  transform: scale(1);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+.cursor--view .cursor__ring span { opacity: 1; }
+
+.cursor--pressed .cursor__star { transform: rotate(90deg) scale(0.7); }
+.cursor--pressed .cursor__ring { transform: scale(0.36); }
+.cursor--view.cursor--pressed .cursor__star { transform: scale(0); }
+.cursor--view.cursor--pressed .cursor__ring { transform: scale(0.9); }
